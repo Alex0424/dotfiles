@@ -4,12 +4,22 @@
 
   "modules-left": ["hyprland/workspaces", "custom/systemd-failed", "cpu", "temperature", "memory", "disk"],
   "modules-center": ["clock"],
-  "modules-right": ["tray", "privacy", "pulseaudio", "custom/mic", "network", "battery"],
+  "modules-right": ["custom/ssm-tunnel", "tray", "privacy", "pulseaudio", "custom/mic", "network", "battery"],
+
+  "custom/ssm-tunnel": {
+    "exec": "pgrep -fc 'session-manager-plugi[n].*localPortNumber' | jq -Rc '{text:., class:(if .==\"0\" then \"down\" else \"up\" end)}'",
+    "return-type": "json",
+    "interval": 2,
+    "format": "󰆼 {}",
+    "tooltip": false,
+    "on-click": "$TERMINAL ~/repo/work/aws-iotplatform/scripts/db-port-forward.sh",
+    "on-click-right": "pkill -f 'session-manager-plugi[n].*localPortNumber'"
+  },
 
   "clock": {
     "format": "{:%a %d %b  %H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "on-click": "google-chrome-stable --new-window https://calendar.google.com"
+    "on-click": "google-chrome-stable https://calendar.google.com"
     //"on-click": "xdg-open https://calendar.google.com"
   },
 

@@ -57,7 +57,7 @@ window#waybar {
 
 /* Right Icons*/
 
-#temperature, #battery, #network, #pulseaudio, #tray, #cpu, #memory, #disk, #media, #privacy, #custom-systemd-failed, #custom-mic {
+#temperature, #battery, #network, #pulseaudio, #tray, #cpu, #memory, #disk, #media, #privacy, #custom-systemd-failed, #custom-mic, #custom-ssm-tunnel {
   padding: 0 10px;
   color: #8cf9ff;
   letter-spacing: 1px;
@@ -67,8 +67,36 @@ window#waybar {
   transition: color 0.15s ease-in-out, text-shadow 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
-#temperature:hover, #battery:hover, #network:hover, #pulseaudio:hover, #cpu:hover, #memory:hover, #disk:hover, #media:hover, #custom-systemd-failed:hover, #custom-mic:hover {
+#temperature:hover, #battery:hover, #network:hover, #pulseaudio:hover, #cpu:hover, #memory:hover, #disk:hover, #media:hover, #custom-systemd-failed:hover, #custom-mic:hover, #custom-ssm-tunnel:hover {
   color: #ff2b3d;
   text-shadow: 0 0 3px #ff2b3d, 0 0 12px rgba(255, 43, 61, 0.9);
   border-bottom: 1px solid #ff2b3d;
+}
+
+/* SSM tunnel — the zero state is just the shared blue above, so .up is the only
+   override. It needs the .up:hover rule because #id.up and #id:hover tie on
+   specificity and .up comes later, which would otherwise swallow the hover. */
+
+#custom-ssm-tunnel.up {
+  color: #c678ff;
+  border-bottom: 1px solid #c678ff;
+  animation: ssm-pulse 1.2s ease-in-out infinite alternate;
+}
+
+#custom-ssm-tunnel.up:hover {
+  color: #ff2b3d;
+  text-shadow: 0 0 3px #ff2b3d, 0 0 12px rgba(255, 43, 61, 0.9);
+  border-bottom: 1px solid #ff2b3d;
+  animation: none;
+}
+
+@keyframes ssm-pulse {
+  from {
+    color: #c678ff;
+    text-shadow: 0 0 3px #c678ff, 0 0 12px rgba(198, 120, 255, 0.9);
+  }
+  to {
+    color: #5d2d80;
+    text-shadow: none;
+  }
 }
