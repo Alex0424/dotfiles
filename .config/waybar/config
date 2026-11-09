@@ -12,7 +12,7 @@
     "interval": 2,
     "format": "󰆼 {}",
     "tooltip": false,
-    "on-click": "$TERMINAL ~/repo/work/aws-iotplatform/scripts/db-port-forward.sh",
+    "on-click": "$TERMINAL bash -ic tunnel",
     "on-click-right": "pkill -f 'session-manager-plugi[n].*localPortNumber'"
   },
 

@@ -4,6 +4,7 @@ export ELECTRON_OZONE_PLATFORM_HINT=wayland
 alias cdw="cd $HOME/repo/work"
 alias cdp="cd $HOME/repo/personal"
 alias sky='astroterm --unicode --constellation --color -i Stockholm --metadata -q'
+alias tunnel="$HOME/repo/work/aws-iotplatform/scripts/db-port-forward.sh"
 
 if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
   PATH="$HOME/.local/bin:$HOME/bin:$PATH" # User specific environment

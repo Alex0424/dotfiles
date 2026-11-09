@@ -25,10 +25,10 @@ tools:
       bin: rg
       pkg: ripgrep
     - name: fd
-      bin: fd
+      bin: fdfind
       pkg: fd-find
     - name: bat
-      bin: bat
+      bin: batcat
       pkg: bat
     - name: Unzip
       bin: unzip
@@ -54,39 +54,21 @@ tools:
       bin: code
       pkg: code
 
-  hyprland:
+  terminal:
     - name: Kitty
       bin: kitty
       pkg: kitty
     - name: Starship
       bin: starship
       pkg: starship
-    - name: Waybar
-      bin: waybar
-      pkg: waybar
-    - name: Rofi
-      bin: rofi
-      pkg: rofi
-    - name: Wofi
-      bin: wofi
-      pkg: wofi
-    - name: Hyprland
-      bin: hyprland
-      pkg: hyprland
-    - name: Hyprlock
-      bin: hyprlock
-      pkg: hyprlock
-    - name: Ranger
-      bin: ranger
-      pkg: ranger
 
   containers_vm_k8s:
     - name: Docker
       bin: docker
-      pkg: docker
+      pkg: docker.io
     - name: Docker Compose
-      bin: docker
-      pkg: docker-compose
+      bin: docker-compose
+      pkg: docker-compose-v2
     - name: Kubectl
       bin: kubectl
       pkg: kubectl
@@ -112,15 +94,15 @@ tools:
       pkg: dotnet-sdk-10.0
     - name: Java JDK
       bin: javac
-      pkg: java-latest-openjdk-devel
+      pkg: default-jdk
     - name: C++
       bin: g++
-      pkg: gcc-c++
+      pkg: g++
 
   debugging:
     - name: SS (netstat replacement)
       bin: ss
-      pkg: iproute
+      pkg: iproute2
     - name: Lsof
       bin: lsof
       pkg: lsof
@@ -147,8 +129,3 @@ tools:
     - name: Network tool
       bin: nmap
       pkg: nmap
-
-  security:
-    - name: Pass
-      bin: pass
-      pkg: pass

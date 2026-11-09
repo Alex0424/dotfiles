@@ -31,6 +31,10 @@ install_software() {
     echo "[WARN] NixOS detected - skipping software_install.sh (use '[S] Sync dotfiles' to manage software via configuration.nix instead)"
     return 0
   fi
+  if ! command -v apt-get &>/dev/null; then
+    echo "[ERROR] apt-get not found - software_install.sh targets Ubuntu/Linux Mint"
+    return 1
+  fi
   run_script "$SOFTWARE_INSTALL" "Installing software..."
 }
 
