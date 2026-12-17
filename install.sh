@@ -52,8 +52,11 @@ link() {
     result=kept kept=$((kept + 1))
     return 0
   fi
+  local exists=false
+  if [[ -e $dest || -L $dest ]]; then exists=true; fi
+
   if $DRY; then
-    if [[ -e $dest || -L $dest ]]; then
+    if $exists; then
       echo "[DRY]  would move $name to $(pretty "$backup") and link it"
     else
       echo "[DRY]  would link $name"
@@ -61,18 +64,17 @@ link() {
     result=skipped todo=$((todo + 1))
     return 0
   fi
-  if [[ -e $dest || -L $dest ]]; then
-    if ! confirm "$name exists. Move it to ${backup##*/} and link?"; then
-      echo "[SKIP] $name"
-      result=skipped skipped=$((skipped + 1))
-      return 0
-    fi
-    "${as[@]}" mv -- "$dest" "$backup"
-    echo "[BAK]  $(pretty "$backup")"
-  elif ! confirm "Link $name?"; then
+
+  local question="Link $name?"
+  if $exists; then question="$name exists. Move it to ${backup##*/} and link?"; fi
+  if ! confirm "$question"; then
     echo "[SKIP] $name"
     result=skipped skipped=$((skipped + 1))
     return 0
+  fi
+  if $exists; then
+    "${as[@]}" mv -- "$dest" "$backup"
+    echo "[BAK]  $(pretty "$backup")"
   fi
   "${as[@]}" mkdir -p -- "${dest%/*}"
   "${as[@]}" ln -s -- "$src" "$dest"
