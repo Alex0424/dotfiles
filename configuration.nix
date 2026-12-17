@@ -69,6 +69,15 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Real ELF loader at /lib64/ld-linux-x86-64.so.2 for generic-linux binaries
+  # (e.g. the self-updating Claude Code installer in ~/.local/share/claude)
+  programs.nix-ld.enable = true;
+
+  # linphone pulls in bc-mbedtls, a fork of mbedtls 3.6.1 that lags upstream security fixes
+  nixpkgs.config.permittedInsecurePackages = [
+    "mbedtls-3.6.1-unstable-2025-08-11"
+  ];
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   # environment.systemPackages = with pkgs; [
@@ -88,6 +97,8 @@ in
     # Terminal / shell
     kitty
     starship
+    blesh # ble.sh: fish-like editing for bash, loaded in ~/.bashrc
+    fzf
 
     # Editors / IDEs
     neovim
@@ -102,6 +113,7 @@ in
     # Dev tooling
     git
     git-lfs
+    gitleaks
     openssl
     gh
     claude-code
@@ -109,8 +121,18 @@ in
     gcc
     dotnet-sdk_10
     nodejs
-    (python3.withPackages (ps: [ ps.paho-mqtt ps.boto3 ps.cryptography ps.paho-mqtt ps.pip ]))
+    go
+    (python3.withPackages (ps: [
+    ps.paho-mqtt ps.boto3 ps.cryptography ps.pip
+    ps.mkdocs ps.mkdocs-material
+    ps.mkdocs-git-revision-date-localized-plugin
+    ps.mkdocs-git-committers-plugin-2 # only used when CI=true
+    ps.pymdown-extensions
+    ]))
     postgresql
+    baresip
+    linphone # GUI SIP client for call testing
+    rainfrog
 
     # Kubernetes
     kubernetes-helm
@@ -154,6 +176,7 @@ in
     ssm-session-manager-plugin
     vagrant
     tree
+    zip
 
     # Secrets / auth
     gnome-keyring
@@ -188,6 +211,9 @@ in
   services.openssh.enable = true;
 
   # Open ports in the firewall.
+  # Metro / Expo dev server, reachable from phones on the LAN only — scoped to
+  # the wired interface so it is never exposed on docker0 or a VPN tunnel.
+  networking.firewall.interfaces."enp4s0".allowedTCPPorts = [ 8081 ];
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.

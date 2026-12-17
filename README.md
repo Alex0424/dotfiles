@@ -40,8 +40,14 @@ neardfont >= 3.0.0
 
 ## Installation
 
-### Script
-
 ```sh
-./install.sh
+./install.sh      # ask before each change
+./install.sh -y   # yes to every change
+./install.sh -n   # dry run: show what would change
 ```
+
+It symlinks `.config/*` into `~/.config`, the home dotfiles (`.bashrc`, `.gitconfig*`) into `~` and, on NixOS, `configuration.nix` into `/etc/nixos`. Anything already in the way is moved to a `.bak-<timestamp>` backup, so it is safe to re-run.
+
+Software is declared in `configuration.nix`. Apply it with `sudo nixos-rebuild switch`.
+
+Machine-specific or work aliases go in `~/.bashrc.d/*.sh`: `.bashrc` sources them and git never sees them.
