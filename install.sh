@@ -88,7 +88,7 @@ done
 echo "== ~"
 for src in "$REPO"/.[!.]*; do
   case ${src##*/} in
-    .git | .gitignore | .gitattributes | .github | .config | .dotfiles-root | .vagrant) ;;
+    .git | .gitignore | .gitattributes | .github | .config | .vagrant) ;;
     *) link "$src" "$HOME/${src##*/}" ;;
   esac
 done
